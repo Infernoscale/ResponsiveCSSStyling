@@ -1,0 +1,144 @@
+<%- include('partials/header') %>
+
+    <div class="container py-5 fade-in">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <h2 class="text-center mb-4 fw-bold text-primary">Place Your Order</h2>
+
+                <% if (locals.message) { %>
+                    <div class="alert alert-success shadow-sm text-center" role="alert">
+                        <h4 class="alert-heading"><i class="bi bi-check-circle-fill"></i> Success!</h4>
+                        <p>
+                            <%= message %>
+                        </p>
+                        <hr>
+                        <a href="/" class="btn btn-outline-success">Continue Shopping</a>
+                    </div>
+                    <% } else { %>
+
+                        <% if (locals.errors) { %>
+                            <div class="alert alert-danger shadow-sm" role="alert">
+                                <h5 class="alert-heading">Please correct the following errors:</h5>
+                                <ul class="mb-0 ps-3">
+                                    <% errors.forEach(function(error) { %>
+                                        <li>
+                                            <%= error.msg %>
+                                        </li>
+                                        <% }); %>
+                                </ul>
+                            </div>
+                            <% } %>
+
+                                <div class="form-card">
+                                    <form action="/order" method="POST" id="orderForm" novalidate
+                                        class="needs-validation">
+
+                                        <!-- Name -->
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Full Name</label>
+                                            <input type="text" class="form-control" id="name" name="name"
+                                                value="<%= locals.data ? data.name : '' %>" required minlength="2">
+                                            <div class="invalid-feedback">Name must be at least 2 characters.</div>
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                value="<%= locals.data ? data.email : '' %>" required>
+                                            <div class="invalid-feedback">Please provide a valid email.</div>
+                                        </div>
+
+                                        <!-- Phone -->
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone"
+                                                placeholder="123-456-7890" value="<%= locals.data ? data.phone : '' %>"
+                                                required pattern="[\d\+\-\(\)\s]{10,}">
+                                            <div class="invalid-feedback">Phone number required (min 10 digits).</div>
+                                        </div>
+
+                                        <!-- Product -->
+                                        <div class="mb-3">
+                                            <label for="product" class="form-label">Select Product</label>
+                                            <select class="form-select" id="product" name="product" required>
+                                                <option value="" disabled <%=!locals.selectedProduct && !locals.data
+                                                    ? 'selected' : '' %>>-- Choose Product --</option>
+                                                <option value="Neon Cyber Headset" <%=(locals.selectedProduct &&
+                                                    selectedProduct.id===1) || (locals.data &&
+                                                    data.product==='Neon Cyber Headset' ) ? 'selected' : '' %>>Neon
+                                                    Cyber Headset ($199.99)</option>
+                                                <option value="Holographic Keyboard" <%=(locals.selectedProduct &&
+                                                    selectedProduct.id===2) || (locals.data &&
+                                                    data.product==='Holographic Keyboard' ) ? 'selected' : '' %>
+                                                    >Holographic Keyboard ($149.50)</option>
+                                                <option value="Quantum Mouse" <%=(locals.selectedProduct &&
+                                                    selectedProduct.id===3) || (locals.data &&
+                                                    data.product==='Quantum Mouse' ) ? 'selected' : '' %>>Quantum Mouse
+                                                    ($89.99)</option>
+                                                <option value="Data Stream Monitor" <%=(locals.selectedProduct &&
+                                                    selectedProduct.id===4) || (locals.data &&
+                                                    data.product==='Data Stream Monitor' ) ? 'selected' : '' %>>Data
+                                                    Stream Monitor ($499.00)</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please select a product.</div>
+                                        </div>
+
+                                        <div class="row">
+                                            <!-- Quantity -->
+                                            <div class="col-md-6 mb-3">
+                                                <label for="quantity" class="form-label">Quantity</label>
+                                                <input type="number" class="form-control" id="quantity" name="quantity"
+                                                    min="1" max="10" value="<%= locals.data ? data.quantity : '1' %>"
+                                                    required>
+                                                <div class="invalid-feedback">1-10</div>
+                                            </div>
+
+                                            <!-- Delivery Date -->
+                                            <div class="col-md-6 mb-3">
+                                                <label for="delivery_date" class="form-label">Delivery Date</label>
+                                                <input type="date" class="form-control" id="delivery_date"
+                                                    name="delivery_date"
+                                                    value="<%= locals.data ? data.delivery_date : '' %>" required>
+                                                <div class="invalid-feedback">Future date required.</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Address -->
+                                        <div class="mb-3">
+                                            <label for="address" class="form-label">Shipping Address</label>
+                                            <textarea class="form-control" id="address" name="address" rows="3" required
+                                                minlength="10"><%= locals.data ? data.address : '' %></textarea>
+                                            <div class="invalid-feedback">Full address required.</div>
+                                        </div>
+
+                                        <div class="d-grid mt-4">
+                                            <button type="submit" class="btn btn-primary btn-lg">Submit Order</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Bootstrap Client-Side Validation Script -->
+                                <script>
+                                    (function () {
+                                        'use strict'
+                                        var forms = document.querySelectorAll('.needs-validation')
+                                        Array.prototype.slice.call(forms)
+                                            .forEach(function (form) {
+                                                form.addEventListener('submit', function (event) {
+                                                    if (!form.checkValidity()) {
+                                                        event.preventDefault()
+                                                        event.stopPropagation()
+                                                    }
+                                                    form.classList.add('was-validated')
+                                                }, false)
+                                            })
+                                    })()
+                                </script>
+                                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,15 @@
+{
+  "name": "task-2",
+  "version": "1.0.0",
+  "description": "Task 2: Inline Styles, Basic Interaction,",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Meeth W",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1"
+  }
+}
